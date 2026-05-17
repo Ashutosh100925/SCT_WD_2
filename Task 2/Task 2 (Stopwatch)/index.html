@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChronoX - Premium Stopwatch</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="ambient-background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <div class="app-container">
+        <header class="top-nav">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="13" r="8"></circle>
+                    <polyline points="12 9 12 13 14 15"></polyline>
+                    <line x1="12" y1="2" x2="12" y2="4"></line>
+                    <line x1="10" y1="2" x2="14" y2="2"></line>
+                </svg>
+                <span>Chrono<span class="text-gradient">X</span></span>
+            </div>
+            
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark/light mode">
+                <svg id="moon-icon" class="theme-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+                <svg id="sun-icon" class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+            </button>
+        </header>
+
+        <main class="main-content">
+            <section class="timer-section">
+                <div class="glass-card timer-card">
+                    <div class="timer-display-wrapper">
+                        <svg class="progress-ring" viewBox="0 0 340 340">
+                            <defs>
+                                <linearGradient id="ring-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="var(--accent-primary)" />
+                                    <stop offset="100%" stop-color="var(--accent-secondary)" />
+                                </linearGradient>
+                                <filter id="glow">
+                                    <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+                                    <feMerge>
+                                        <feMergeNode in="coloredBlur"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
+                            </defs>
+                            <circle class="ring-bg" cx="170" cy="170" r="160"></circle>
+                            <circle class="ring-progress" cx="170" cy="170" r="160" filter="url(#glow)"></circle>
+                        </svg>
+
+                        <div class="time-display">
+                            <div class="main-time">
+                                <span id="hours">00</span><span class="colon">:</span><span id="minutes">00</span><span class="colon">:</span><span id="seconds">00</span>
+                            </div>
+                            <div class="sub-time">
+                                <span id="milliseconds">000</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="controls">
+                        <button id="lap-btn" class="control-btn secondary-btn" disabled>
+                            <div class="btn-content">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                                    <line x1="4" y1="22" x2="4" y2="15"></line>
+                                </svg>
+                                <span>Lap</span>
+                            </div>
+                        </button>
+                        
+                        <button id="start-btn" class="control-btn primary-btn">
+                            <div class="btn-glow"></div>
+                            <div class="btn-content">
+                                <svg class="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                </svg>
+                                <svg class="icon-pause hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="6" y="4" width="4" height="16"></rect>
+                                    <rect x="14" y="4" width="4" height="16"></rect>
+                                </svg>
+                                <span id="start-text">Start</span>
+                            </div>
+                        </button>
+
+                        <button id="reset-btn" class="control-btn secondary-btn" disabled>
+                            <div class="btn-content">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                                    <polyline points="3 3 3 8 8 8"></polyline>
+                                </svg>
+                                <span>Reset</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="laps-section glass-card">
+                <div class="laps-header">
+                    <h2>Laps</h2>
+                    <span class="lap-count">0 recorded</span>
+                </div>
+                
+                <div class="laps-container" id="laps-container">
+                    <!-- Empty State -->
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        <p>No laps recorded yet</p>
+                        <span class="hint">Press 'L' or tap Lap to record</span>
+                    </div>
+                    <!-- Lap items will be injected here -->
+                </div>
+            </section>
+        </main>
+        
+        <div class="keyboard-hints">
+            <div class="hint-item"><kbd>Space</kbd> Start/Pause</div>
+            <div class="hint-item"><kbd>L</kbd> Lap</div>
+            <div class="hint-item"><kbd>R</kbd> Reset</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
